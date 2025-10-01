@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About Us - Street Art Archive</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f8f9fa; color:#333; }
+    header { background:#222; color:white; padding:20px; text-align:center; }
+    h1 { margin:0; font-size:28px; }
+    .container { max-width:1000px; margin:30px auto; padding:0 20px; }
+    .mission { background:white; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.08); margin-bottom:30px; }
+    .mission h2 { margin-top:0; }
+    .read-more { display:none; margin-top:10px; }
+    .toggle-btn { color:#ff6b6b; cursor:pointer; display:inline-block; margin-top:10px; font-weight:bold; }
+
+    .team { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .member { background:white; padding:15px; border-radius:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+    .member img { width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:10px; }
+    .member h3 { margin:8px 0 4px; }
+    .member p { font-size:14px; color:#555; }
+    footer { text-align:center; padding:20px; margin-top:30px; font-size:14px; color:#777; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>About Us</h1>
+  <p>Street Art & Digital Cultural Archive</p>
+</header>
+
+<div class="container">
+
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>
+      We preserve, celebrate, and make accessible the vibrant world of street art.  
+      Our archive documents murals, graffiti, and community projects worldwide.
+    </p>
+    <p class="read-more">
+      Beyond images, we gather stories from artists and local communities, mapping cultural expressions in digital form.  
+      Our aim is to foster cultural appreciation, research, and collaboration through open access digital heritage.
+    </p>
+    <span class="toggle-btn">Read More ▼</span>
+  </section>
+
+  <section>
+    <h2>Meet Our Team</h2>
+    <div class="team">
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team member">
+        <h3>Maya Ruiz</h3>
+        <p>Founder & Curator</p>
+      </div>
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Team member">
+        <h3>Karan Patel</h3>
+        <p>Archivist & Digital Lead</p>
+      </div>
+      <div class="member">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Team member">
+        <h3>Sofia Kim</h3>
+        <p>Community Engagement</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Street Art Digital Cultural Archive. All rights reserved.
+</footer>
+
+<script>
+$(document).ready(function(){
+
+  // Toggle "Read More" content
+  $(".toggle-btn").click(function(){
+    $(".read-more").slideToggle();
+    $(this).text( $(this).text() === "Read More ▼" ? "Read Less ▲" : "Read More ▼" );
+  });
+
+  // Smooth scroll for internal links (if you add navigation later)
+  $("a[href^='#']").on('click', function(e){
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: $($(this).attr('href')).offset().top }, 600);
+  });
+
+  // Hover effect on team members
+  $(".member").hover(
+    function(){ $(this).css("transform","scale(1.05)").css("transition","0.3s"); },
+    function(){ $(this).css("transform","scale(1)"); }
+  );
+
+});
+</script>
+
+</body>
+</html>
